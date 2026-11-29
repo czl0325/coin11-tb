@@ -100,11 +100,11 @@ while True:
             time.sleep(5)
             back_to_task()
             continue
-        task_btn = d.xpath('//android.widget.TextView[@text="领取任务" or @text="去逛逛" or @text="去看看"]')
+        task_btn = d.xpath('//android.widget.TextView[@text="领取任务" or @text="去逛逛" or @text="去看看" or @text="去浏览" or @text="去完成"]')
         if task_btn.exists:
             for index in range(len(task_btn.all())):
-                title_view = d.xpath(f'(//android.widget.TextView[@text="领取任务" or @text="去逛逛" or @text="去看看"])[{index+1}]/../../android.widget.TextView[1]')
-                subtitle_view = d.xpath(f'(//android.widget.TextView[@text="领取任务" or @text="去逛逛" or @text="去看看"])[{index+1}]/../../android.widget.TextView[2]')
+                title_view = d.xpath(f'(//android.widget.TextView[@text="领取任务" or @text="去逛逛" or @text="去看看" or @text="去浏览" or @text="去完成"])[{index+1}]/../../android.widget.TextView[1]')
+                subtitle_view = d.xpath(f'(//android.widget.TextView[@text="领取任务" or @text="去逛逛" or @text="去看看" or @text="去浏览" or @text="去完成"])[{index+1}]/../../android.widget.TextView[2]')
                 if title_view.exists:
                     title_text = title_view.get_text()
                     subtitle_text = subtitle_view.get_text()

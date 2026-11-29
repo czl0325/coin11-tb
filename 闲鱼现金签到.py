@@ -93,7 +93,7 @@ def to_task():
 
 def show_task():
     while True:
-        web_view = d.xpath('//android.webkit.WebView[@text="天天红包"]')
+        web_view = d(text="天天红包")
         task_btn = d(className="android.widget.TextView", text="去完成")
         if web_view.exists and task_btn.exists:
             break
