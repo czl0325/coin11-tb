@@ -2,7 +2,7 @@ import time
 import uiautomator2 as u2
 from utils import select_device, start_app, ALIPAY_APP, start_watcher, check_chars_exist, task_loop, get_current_app
 
-no_clicked = ["斗地主", "完成助力", "许愿星", "浏览广告"]
+no_clicked = ["斗地主", "完成助力", "许愿星", "浏览广告", "引导"]
 selected_device = select_device()
 d = u2.connect(selected_device)
 print(f"已成功连接设备：{selected_device}")
@@ -12,6 +12,7 @@ ctx = start_watcher(d)
 ctx.when("退出评价").click()
 ctx.when(xpath='//android.app.Dialog//android.widget.Button[@text="关闭"]').click()
 time.sleep(3)
+
 
 
 def check_in_task():
@@ -33,17 +34,18 @@ def back_to_task():
         time.sleep(0.5)
 
 
+search_btn = d(className="android.widget.Button", text="搜索")
+if search_btn.exists:
+    print("点击搜索框")
+    d.click(search_btn.bounds()[0] - 200, search_btn.center()[1])
+    search_btn.click()
+    time.sleep(3)
 search_view = d(className="android.widget.TextView", resourceId="com.alipay.android.phone.businesscommon.globalsearch:id/text", text="玻弦打卡")
 if search_view.exists:
     print("进入玻弦打卡")
     search_view.click()
     time.sleep(3)
 else:
-    hint_view = d(className="android.widget.TextView", resourceId="com.alipay.android.phone.openplatform.app:id/home_title_search_hint")
-    if hint_view.exists:
-        print("点击搜索框")
-        hint_view.click()
-        time.sleep(3)
     edit_view = d(className="android.widget.EditText", resourceId="com.alipay.mobile.antui:id/search_input_box")
     if edit_view.exists:
         edit_view.send_keys("玻弦打卡")
