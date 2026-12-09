@@ -110,6 +110,11 @@ def find_farm_btn():
 
 # 查找集肥料按钮
 def find_fertilizer_btn():
+    time.sleep(3)
+    close_btn = d(className="android.widget.Button", text="关闭")
+    if close_btn.exists:
+        close_btn.click()
+        time.sleep(2)
     get_btn1 = d(className="android.widget.Button", textContains="肥料，点击领取")
     if get_btn1.exists:
         print("领取肥料")
@@ -137,19 +142,10 @@ def find_fertilizer_btn():
     print("进入任务页面")
 
 
-# d.watcher.when("O1CN012qVB9n1tvZ8ATEQGu_!!6000000005964-2-tps-144-144").click()
-# d.watcher.when(xpath="//android.app.Dialog//android.widget.Button[contains(text(), '-tps-')]").click()
-# d.watcher.when(xpath="//android.app.Dialog//android.widget.Button[@text='关闭']").click()
-# d.watcher.when(xpath="//android.widget.FrameLayout[@resource-id='com.taobao.taobao:id/poplayer_native_state_center_layout_frame_id']//android.widget.ImageView[@content-desc='关闭按钮']").click()
-# # d.watcher.when(xpath="//android.widget.TextView[@package='com.eg.android.AlipayGphone']").click()
-# d.watcher.when("O1CN01sORayC1hBVsDQRZoO_!!6000000004239-2-tps-426-128.png_").click()
-# d.watcher.when(xpath='//android.widget.Button[@text="提醒我明天领"]/following-sibling::android.widget.Button[1]').click()
-# d.watcher.when("跳过").click()
 d.watcher.when("点击刷新").click()
 d.watcher.when("刷新").click()
 d.watcher.when("点击重试").click()
-# d.watcher.when("立即施肥").click()
-# d.watcher.when("关闭").click()
+d.watcher.when("O1CN0189ltRX1m133sTGBEJ_!!6000000004893-2-tps-72-72.png_110x10000q95.jpg_").click()
 d.watcher.start()
 find_farm_btn()
 find_fertilizer_btn()

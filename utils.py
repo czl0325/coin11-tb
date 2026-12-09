@@ -230,7 +230,7 @@ def find_text_by_easyocr(screenshot, target_text):
 
 
 def check_can_open(d):
-    open_btn = d(className="android.widget.Button", textMatches=r"打开|允许|始终允许|\d+天内允许")
+    open_btn = d(className="android.widget.Button", textMatches=r"打开|允许|始终允许|\d+天内允许|浏览器打开")
     if open_btn.exists:
         open_btn.click()
         time.sleep(4)
