@@ -130,6 +130,7 @@ while True:
         if not has_task:
             break
     except Exception as e:
+        back_to_task()
         print(str(e))
 ctx.close()
 d.shell("settings put system accelerometer_rotation 0")

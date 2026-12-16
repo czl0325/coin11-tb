@@ -11,7 +11,7 @@ screen_width, screen_height = d.window_size()
 ctx = start_watcher(d)
 ctx.when("退出评价").click()
 ctx.when(xpath='//android.app.Dialog//android.widget.Button[@text="关闭"]').click()
-time.sleep(3)
+time.sleep(5)
 
 
 
@@ -34,10 +34,9 @@ def back_to_task():
         time.sleep(0.5)
 
 
-search_btn = d(className="android.widget.Button", text="搜索")
+search_btn = d(resourceId="com.alipay.android.phone.openplatform.app:id/home_title_search_hint")
 if search_btn.exists:
     print("点击搜索框")
-    d.click(search_btn.bounds()[0] - 200, search_btn.center()[1])
     search_btn.click()
     time.sleep(3)
 search_view = d(className="android.widget.TextView", resourceId="com.alipay.android.phone.businesscommon.globalsearch:id/text", text="玻弦打卡")
