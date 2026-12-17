@@ -32,6 +32,16 @@ def check_in_task():
     return False
 
 
+def check_close_btn(d):
+    image_view = d.xpath('//android.widget.Image[1]')
+    if image_view.exists:
+        if abs(image_view.bounds[2] - image_view.bounds[0]) <= 200 and abs((image_view.bounds[3] - image_view.bounds[1]) - (image_view.bounds[2] - image_view.bounds[0])) < 20:
+            print("点击关闭按钮")
+            image_view.click()
+            time.sleep(2)
+
+
+
 def back_to_task():
     print("开始返回任务页面")
     while True:
@@ -41,6 +51,7 @@ def back_to_task():
                 continue
             print(f"{temp_package}--{temp_activity}")
             check_popup(d)
+            check_close_btn(d)
             if TB_APP not in temp_package:
                 print(f"回到原始APP,{TB_APP}")
                 start_app(d, TB_APP)
