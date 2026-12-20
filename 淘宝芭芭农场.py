@@ -109,6 +109,11 @@ def back_to_task():
 def find_farm_btn():
     print("开始查找芭芭农场按钮")
     while True:
+        close_btn = d(className="android.widget.ImageView", description="关闭按钮")
+        if close_btn.exists:
+            print("点击关闭按钮")
+            close_btn.click()
+            time.sleep(1)
         farm_btn = d(className="android.widget.FrameLayout", description="芭芭农场")
         if farm_btn.exists(timeout=5):
             farm_btn.click()
